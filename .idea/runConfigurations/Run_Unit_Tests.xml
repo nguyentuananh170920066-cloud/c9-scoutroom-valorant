@@ -1,0 +1,6 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Run Unit Tests" type="NodeJSConfigurationType" factoryName="Node.js" path-to-js-file="tests/engine.test.mjs" working-dir="$PROJECT_DIR$">
+    <option name="nodeParameters" value="--test" />
+    <method v="2" />
+  </configuration>
+</component>

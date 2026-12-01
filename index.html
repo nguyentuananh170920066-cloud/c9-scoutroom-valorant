@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C9 ScoutRoom — VALORANT Tactical & Operator Intelligence</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">C9</div>
+      <div>
+        <h1>ScoutRoom <span class="tag">VAL / GC</span></h1>
+        <p class="subtitle">GRID Utility Placement &amp; Operator Tendency Profiler</p>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <label class="ctrl">
+        <span>Match Series</span>
+        <select id="seriesSelect"></select>
+      </label>
+      <label class="ctrl">
+        <span>Side</span>
+        <select id="sideSelect">
+          <option value="Defense">Defense</option>
+          <option value="Attack">Attack</option>
+          <option value="ALL">All Sides</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span>Buy State</span>
+        <select id="buySelect">
+          <option value="ALL">All Buys</option>
+          <option value="Full">Full Buy</option>
+          <option value="Pistol">Pistol / Eco</option>
+        </select>
+      </label>
+      <button id="exportMdBtn" class="btn btn-primary" type="button">Export Briefing (.md)</button>
+      <button id="exportPngBtn" class="btn btn-secondary" type="button">Save Map (.png)</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-panel">
+      <div class="panel-header">
+        <div class="mode-tabs" role="tablist">
+          <button class="tab active" data-mode="utility" type="button">Utility &amp; Trap Map</button>
+          <button class="tab" data-mode="operator" type="button">Operator &amp; Sniper Profiler</button>
+        </div>
+        <div class="map-toggles">
+          <label class="toggle-inline">
+            <input type="checkbox" id="vectorsToggle" checked />
+            <span>Show Cast → Landing Vectors</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="filter-strip" id="utilityFilters">
+        <button class="chip active" data-class="ALL" type="button">All Utility</button>
+        <button class="chip" data-class="placeable" type="button">1. Placeables (Priority)</button>
+        <button class="chip" data-class="recon" type="button">2. Recon</button>
+        <button class="chip" data-class="smoke" type="button">3. Smokes</button>
+        <button class="chip" data-class="stall" type="button">4. Stall</button>
+        <button class="chip" data-class="flash" type="button">5. Flashes</button>
+      </div>
+
+      <div class="filter-strip hidden" id="operatorFilters">
+        <button class="chip active" data-weapon="Operator" type="button">Operator</button>
+        <button class="chip" data-weapon="Odin" type="button">Odin</button>
+        <button class="chip" data-weapon="ALL" type="button">All Heavy / Sniper</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="tacticalCanvas" width="700" height="700"></canvas>
+        <div id="mapTooltip" class="tooltip hidden"></div>
+      </div>
+
+      <div class="scrubber-bar">
+        <label for="timeSlider">Round Time Window: <strong id="timeLabel">0:00 – 0:45</strong></label>
+        <input id="timeSlider" type="range" min="5" max="145" value="45" step="1" />
+      </div>
+    </section>
+
+    <aside class="intel-panel">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Counter-Strat Briefing</h2>
+          <span class="badge-blue" id="mapBadge">Ascent</span>
+        </div>
+        <div id="counterStratList" class="stack"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="detailTitle">Top Clustered Utility Setups</h2>
+        </div>
+        <div id="detailList" class="stack"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Import GRID Telemetry (JSON / JSONL)</h2>
+        </div>
+        <p class="muted">Drop a GRID events file or paste JSONL lines to analyze any scrim or VCT series offline.</p>
+        <input id="gridFileInput" type="file" accept=".json,.jsonl,.txt" class="file-input" />
+        <textarea id="gridPasteInput" rows="3" placeholder='{"type":"player-used-ability","roundNumber":1,"side":"Defense","actor":{"name":"vortex","agent":"Cypher"},"ability":{"name":"Trapwire"},"position":{"x":205,"y":520},"yawDeg":90}'></textarea>
+        <div class="row-actions">
+          <button id="loadPasteBtn" class="btn btn-secondary" type="button">Parse &amp; Load Telemetry</button>
+          <span id="importStatus" class="muted"></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
